@@ -99,6 +99,24 @@
         <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tiktok.svg" alt="TikTok">
       </a>
     </div>
+
+    <!-- Email signup: posts to the crtive.la email signup Google Form in a hidden iframe (same approach as ArtCard.LA). -->
+    <div class="email-signup" data-email-signup>
+      <form class="email-signup-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeKiIbrwJMOTUqc4M3mPQV7fcNF5FD8KfnA1M7ltZmVxITfnQ/formResponse" method="post" target="signup-top-frame" novalidate data-signup-form>
+        <p class="email-signup-lead" id="signup-top-lead">Get crtive.la updates by email</p>
+        <div class="email-signup-fields" data-signup-fields>
+          <label class="email-signup-label" for="signup-top-email">Email</label>
+          <div class="email-signup-row">
+            <input id="signup-top-email" class="email-signup-input" type="email" name="entry.246218082" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Email" enterkeyhint="done" aria-describedby="signup-top-error">
+            <button class="email-signup-submit" type="submit">Sign up</button>
+          </div>
+          <p class="email-signup-error" id="signup-top-error" data-signup-error role="alert" hidden></p>
+        </div>
+        <p class="email-signup-thanks" data-signup-thanks role="status" tabindex="-1" hidden>Thanks. You&rsquo;re signed up.</p>
+      </form>
+      <iframe class="email-signup-frame" name="signup-top-frame" title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
+      <noscript><p class="email-signup-fallback">Get crtive.la updates by email: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKiIbrwJMOTUqc4M3mPQV7fcNF5FD8KfnA1M7ltZmVxITfnQ/viewform" target="_blank" rel="noopener">Sign up</a></p></noscript>
+    </div>
   </section>
 
   <!-- About -->
@@ -130,6 +148,24 @@
       <a href="https://www.tiktok.com/@crtivela" target="_blank" rel="noopener">
         <img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/tiktok.svg" alt="TikTok">
       </a>
+    </div>
+
+    <!-- Email signup: posts to the crtive.la email signup Google Form in a hidden iframe (same approach as ArtCard.LA). -->
+    <div class="email-signup" data-email-signup>
+      <form class="email-signup-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeKiIbrwJMOTUqc4M3mPQV7fcNF5FD8KfnA1M7ltZmVxITfnQ/formResponse" method="post" target="signup-bottom-frame" novalidate data-signup-form>
+        <p class="email-signup-lead" id="signup-bottom-lead">Get crtive.la updates by email</p>
+        <div class="email-signup-fields" data-signup-fields>
+          <label class="email-signup-label" for="signup-bottom-email">Email</label>
+          <div class="email-signup-row">
+            <input id="signup-bottom-email" class="email-signup-input" type="email" name="entry.246218082" required autocomplete="email" inputmode="email" spellcheck="false" placeholder="Email" enterkeyhint="done" aria-describedby="signup-bottom-error">
+            <button class="email-signup-submit" type="submit">Sign up</button>
+          </div>
+          <p class="email-signup-error" id="signup-bottom-error" data-signup-error role="alert" hidden></p>
+        </div>
+        <p class="email-signup-thanks" data-signup-thanks role="status" tabindex="-1" hidden>Thanks. You&rsquo;re signed up.</p>
+      </form>
+      <iframe class="email-signup-frame" name="signup-bottom-frame" title="Signup result" tabindex="-1" aria-hidden="true"></iframe>
+      <noscript><p class="email-signup-fallback">Get crtive.la updates by email: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeKiIbrwJMOTUqc4M3mPQV7fcNF5FD8KfnA1M7ltZmVxITfnQ/viewform" target="_blank" rel="noopener">Sign up</a></p></noscript>
     </div>
   </section>
 
@@ -168,6 +204,42 @@
     prevButton.addEventListener('click', () => {
       currentIndex = (currentIndex - 1 + slides.length) % slides.length;
       updateCarousel();
+    });
+  </script>
+
+  <!-- Email signup behavior -->
+  <script>
+    document.querySelectorAll('[data-signup-form]').forEach(function (form) {
+      var input = form.querySelector('.email-signup-input');
+      var button = form.querySelector('.email-signup-submit');
+      var fields = form.querySelector('[data-signup-fields]');
+      var thanks = form.querySelector('[data-signup-thanks]');
+      var error = form.querySelector('[data-signup-error]');
+      var placeholder = form.getAttribute('action').indexOf('PLACEHOLDER') === 0;
+      function showError(msg) {
+        error.textContent = msg;
+        error.hidden = false;
+        input.setAttribute('aria-invalid', 'true');
+      }
+      input.addEventListener('input', function () {
+        error.hidden = true;
+        input.removeAttribute('aria-invalid');
+      });
+      form.addEventListener('submit', function (e) {
+        if (placeholder || button.disabled) { e.preventDefault(); return; }
+        if (!input.value.trim() || !input.checkValidity()) {
+          e.preventDefault();
+          showError('Please enter a valid email address.');
+          input.focus();
+          return;
+        }
+        error.hidden = true;
+        window.setTimeout(function () {
+          fields.hidden = true;
+          thanks.hidden = false;
+          thanks.focus();
+        }, 700);
+      });
     });
   </script>
 </body>

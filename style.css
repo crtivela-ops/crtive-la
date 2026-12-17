@@ -210,6 +210,87 @@
       font-size: 0.9rem;
       color: #fff;
     }
+/* Email signup, below the FOLLOW US icons (matches crtive.la: dark background, white text, #0073e6 buttons) */
+.email-signup {
+  margin: 28px auto 0;
+  padding: 0 20px;
+  max-width: 520px;
+  text-align: center;
+  color: #fff;
+}
+.email-signup-lead {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.email-signup-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.email-signup-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.email-signup-input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: #fff;
+  background: #222;
+  border: 1px solid #666;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+.email-signup-input::placeholder { color: #bbb; }
+.email-signup-input:focus,
+.email-signup-input:focus-visible {
+  outline: 2px solid #0073e6;
+  outline-offset: 2px;
+  border-color: #0073e6;
+}
+.email-signup-input[aria-invalid="true"] { border-color: #ff6b6b; }
+.email-signup-submit {
+  flex: none;
+  font: inherit;
+  font-weight: bold;
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: #0073e6;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 25px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+}
+.email-signup-submit:hover:not(:disabled) {
+  background-color: #005bb5;
+  transform: scale(1.05);
+}
+.email-signup-submit:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.email-signup-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+.email-signup-error { margin: 10px 0 0; color: #ff8a8a; font-size: 0.95rem; }
+.email-signup-thanks { margin: 0; font-size: 1.1rem; }
+.email-signup-error[hidden],
+.email-signup-thanks[hidden],
+.email-signup-fields[hidden] { display: none; }
+.email-signup-fallback { margin: 0; font-size: 1.1rem; }
+.email-signup-fallback a { color: #0073e6; font-weight: bold; }
+.email-signup-frame { position: absolute; width: 0; height: 0; border: 0; overflow: hidden; }
+@media (max-width: 600px) {
+  .email-signup-row { flex-direction: column; align-items: stretch; }
+  .email-signup-input { flex-basis: auto; width: 100%; box-sizing: border-box; }
+  .email-signup-submit { width: 100%; }
+}
+
   </style>
 </head>
 <body>
